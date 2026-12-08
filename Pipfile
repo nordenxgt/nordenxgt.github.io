@@ -7,7 +7,12 @@ name = "pypi"
 markdown = "*"
 python-markdown-math = "*"
 jinja2 = "*"
+minify-html = "*"
+python-dateutil = "*"
+pytest = "*"
 python-frontmatter = "*"
+rcssmin = "*"
+pygments = "*"
 
 [dev-packages]
 
