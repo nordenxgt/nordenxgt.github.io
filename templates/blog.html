@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} - Norden Ghising Tamang{% endblock %}
+
+{% block content %}
+<article>
+    <h1>{{ title }}</h1>
+    <span class="date article-date">{{ date }}</span>
+
+    <div class="post-content">
+        {{ content | safe }}
+    </div>
+</article>
+
+<p class="back">
+    <a href="/#blogs">Go back</a>
+</p>
+{% endblock %}

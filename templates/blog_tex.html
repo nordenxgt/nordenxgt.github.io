@@ -1,0 +1,25 @@
+{% extends "blog.html" %}
+{% block script %}
+{{ super() }}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
+<script defer>
+    document.addEventListener("DOMContentLoaded", function () {
+        if (typeof katex === "undefined") return;
+        document.querySelectorAll("script[type^='math/tex']").forEach(function (script) {
+            var isDisplay = script.type.includes("mode=display");
+            var mathText = script.textContent.trim();
+            var element = document.createElement(isDisplay ? "div" : "span");
+            try {
+                katex.render(mathText, element, {
+                    displayMode: isDisplay,
+                    throwOnError: false
+                });
+            } catch (e) {
+                element.textContent = mathText;
+            }
+            script.parentNode.replaceChild(element, script);
+        });
+    });
+</script>
+{% endblock %}
