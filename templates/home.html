@@ -8,18 +8,18 @@
 <a href="{{ url }}"{% if url.startswith(('http://', 'https://')) %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ text }}</a>
 {%- endmacro %}
 
-{% set about = data.get('about', {}) %}
+<!-- {% set about = data.get('about', {}) %}
 {% if about %}
 <section id="about">
     <h2>{{ about.get('title', 'About') }}</h2>
     <p>{{ about.get('description', '') }}</p>
 </section>
-{% endif %}
+{% endif %} -->
 
 {% set blogs = data.get('blogs', {}) %}
 {% if blogs %}
 <section id="blogs">
-    <h2>{{ blogs.get('title', 'Blogs') }}</h2>
+    <!-- <h2>{{ blogs.get('title', 'Blogs') }}</h2> -->
     {% if blogs.get('items') %}
         <ul class="post-list">
             {% for blog in blogs['items'] %}
@@ -35,7 +35,7 @@
 </section>
 {% endif %}
 
-{% set projects = data.get('projects', {}) %}
+<!-- {% set projects = data.get('projects', {}) %}
 {% if projects %}
 <section id="projects">
     <h2>{{ projects.get('title', 'Projects') }}</h2>
@@ -52,9 +52,9 @@
         <p>No projects available yet.</p>
     {% endif %}
 </section>
-{% endif %}
+{% endif %} -->
 
-{% set links = data.get('links', {}) %}
+<!-- {% set links = data.get('links', {}) %}
 {% if links %}
 <section id="links">
     <h2>{{ links.get('title', 'Links') }}</h2>
@@ -70,7 +70,7 @@
         <p>No links available yet.</p>
     {% endif %}
 </section>
-{% endif %}
+{% endif %} -->
 
 {% endblock %}
 
