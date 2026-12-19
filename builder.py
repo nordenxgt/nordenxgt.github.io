@@ -12,6 +12,8 @@ from markdown import markdown
 from minify_html import minify
 from pygments.formatters import HtmlFormatter
 from jinja2 import Environment, FileSystemLoader, select_autoescape, TemplateError
+from markdown.treeprocessors import Treeprocessor
+from markdown.extensions import Extension
 
 DOCS_DIR            = Path("docs")
 STATIC_DIR          = Path("static")
@@ -32,8 +34,21 @@ MD_EXTENSION_CONFIGS = {
     "mdx_math": {"enable_dollar_delimiter": True},
 }
 
+class ExternalLinkProcessor(Treeprocessor):
+    def run(self, root):
+        for element in root.iter("a"):
+            href = element.get("href", "")
+            if href.startswith(("http://", "https://")):
+                element.set("target", "_blank")
+                element.set("rel", "noopener noreferrer")
+        return root
+
+class ExternalLinkExtension(Extension):
+    def extendMarkdown(self, md):
+        md.treeprocessors.register(ExternalLinkProcessor(md), "external_links", 15)
+
 def convert_md_to_html(md: str) -> str:
-    return markdown(md, extensions=MD_EXTENSIONS, extension_configs=MD_EXTENSION_CONFIGS)
+    return markdown(md, extensions=MD_EXTENSIONS + [ExternalLinkExtension()], extension_configs=MD_EXTENSION_CONFIGS)
 
 def slugify(text: str) -> str:
     text = unicodedata.normalize("NFKD", str(text))
