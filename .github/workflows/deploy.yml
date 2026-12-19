@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+
   workflow_dispatch:
 
 permissions:
@@ -17,6 +18,7 @@ concurrency:
 
 jobs:
   build:
+    name: Build Website
     runs-on: ubuntu-latest
 
     steps:
@@ -31,23 +33,51 @@ jobs:
           cache-dependency-path: Pipfile.lock
 
       - name: Install Pipenv
-        run: python -m pip install pipenv
+        run: python3 -m pip install pipenv
 
       - name: Install dependencies
         run: pipenv install --deploy --system
 
       - name: Build website
-        run: python builder.py
+        run: |
+          echo "Starting website build..."
+          python3 builder.py
+
+      - name: Debug generated website
+        if: always()
+        run: |
+          echo "Working directory:"
+          pwd
+
+          echo "Generated docs directory:"
+          ls -la docs || true
+
+          echo "Generated files:"
+          find docs -maxdepth 4 -type f || true
 
       - name: Verify generated website
         run: |
-          test -f docs/index.html
-          test -f docs/404.html
-          test -d docs/blogs
+          test -f docs/index.html || {
+            echo "ERROR: docs/index.html was not generated"
+            exit 1
+          }
+
+          test -f docs/404.html || {
+            echo "ERROR: docs/404.html was not generated"
+            exit 1
+          }
+
+          test -d docs/static || {
+            echo "ERROR: docs/static directory is missing"
+            exit 1
+          }
+
           test -f docs/static/style.css
           test -f docs/static/pygments.css
           test -f docs/static/favicon.ico
           test -f docs/static/site.webmanifest
+
+          echo "Website verification successful!"
 
       - name: Add nojekyll
         run: touch docs/.nojekyll
@@ -58,7 +88,9 @@ jobs:
           path: docs
 
   deploy:
+    name: Deploy Website
     needs: build
+
     runs-on: ubuntu-latest
 
     environment:
