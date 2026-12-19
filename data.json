@@ -5,7 +5,13 @@
     },
     "blogs": {
         "title": "Blogs",
-        "items": []
+        "items": [
+            {
+                "title": "The First Blog",
+                "date": "December 19, 2026",
+                "url": "/blogs/the-first-blog"
+            }
+        ]
     },
     "projects": {
         "title": "Projects",
